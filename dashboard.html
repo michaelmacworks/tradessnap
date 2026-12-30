@@ -238,7 +238,7 @@
     /* ── STATS ROW ── */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
       margin-bottom: 32px;
     }
@@ -573,11 +573,6 @@
         <div class="stat-value" id="statOutputs">—</div>
         <div class="stat-sub">blog posts, GBP posts, captions</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Hrs Saved</div>
-        <div class="stat-value" id="statHours">—</div>
-        <div class="stat-sub">vs. writing by hand</div>
-      </div>
     </div>
 
     <!-- RECENT JOBS -->
@@ -748,12 +743,7 @@
       const { count } = await sb.from('outputs').select('*', { count: 'exact', head: true }).eq('user_id', userId);
       const outputCount = count ?? 0;
       animateCount(document.getElementById('statOutputs'), outputCount);
-      const hoursSaved = Math.round(outputCount * 1.5 * 10) / 10;
-      if (outputCount > 0) {
-        animateCount(document.getElementById('statHours'), hoursSaved, true);
-      } else {
-        document.getElementById('statHours').textContent = '—';
-      }
+
 
       // Render jobs table
       const jobsCard = document.getElementById('jobsCard');
